@@ -41,10 +41,22 @@ func (p *Person) Say2() {
 
 func main() {
 	fmt.Println("---------面向对象--------")
-	objDemo4()
+	// objDemo4()
 	// objDemo6()
 	// objDemo7()
+	objDemo8()
 }
+
+// 返回指针类型
+func objDemo8() {
+	// 初始化对象 返回指针类型
+	var t *Teacher = &Teacher{Name: "王二", Age: 18, School: "清华大学"}
+	fmt.Println("t:", t) // 返回指针类型
+	fmt.Printf("%p\n", t) // 打印指针地址
+	fmt.Println("t:", *t) // 返回结构体对象的值
+
+}
+// -------------------
 
 // 函数 方法最大的区别： 函数的入参 指针类型 值类型检查时严格的。 方法的话不严格，接收指针可传值，接收值可传指针
 func objDemo7() {
@@ -76,6 +88,7 @@ func objDemo6() {
 	// 如果没有写string方法打印： &{哇哈哈 这是一个饮料公司 10}
 	fmt.Println(&compay)
 }
+
 
 // -------------------
 
