@@ -5,30 +5,34 @@ import (
 )
 
 
+type ComplianceService interface {
+	// 空接口可以接受任何类型的对象  这？？？有啥用呢？？？
+}
 
 type EddService interface {
-	triggerEdd()
+	TriggerEdd()
 }
 type KycService interface {
-	triggerKyc()
+	TriggerKyc()
 }	
 type CommonService interface {
 	// 继承接口
 	EddService
 	KycService
-	checkStatus()	
+	CheckStatus()	
 }
 
 type CommonServiceImpl struct {
 }
 
-func (c CommonServiceImpl) checkStatus() {
+// 必须把接口的方法全部实现 才能用 接口类型 = 实现类的对象 否则编译报错
+func (c CommonServiceImpl) CheckStatus() {
 	fmt.Println("[CommonServiceImpl]checkStatus")
 }
-func (c CommonServiceImpl) triggerEdd() {
+func (c CommonServiceImpl) TriggerEdd() {
 	fmt.Println("[CommonServiceImpl]triggerEdd")
 }
-func (c CommonServiceImpl) triggerKyc() {
+func (c CommonServiceImpl) TriggerKyc() {
 	fmt.Println("[CommonServiceImpl]triggerKyc")
 }
 
